@@ -83,6 +83,7 @@ class Vault:
                 os.close(private_file(path))
             db = sqlite3.connect(path, isolation_level=None)
             self.db = db
+            db.execute("PRAGMA trusted_schema=OFF")
             db.execute("PRAGMA secure_delete=ON")
             db.execute("PRAGMA synchronous=FULL")
             db.execute("PRAGMA max_page_count=4096")
@@ -114,7 +115,9 @@ class Vault:
             db.execute(f"PRAGMA user_version={SCHEMA}")
             db.execute("COMMIT")
         require(version in (0, SCHEMA), "invalid_schema")
-        owner, self.namespace, last = db.execute("SELECT * FROM meta").fetchone()
+        meta = db.execute("SELECT owner,namespace,last_seen FROM meta").fetchall()
+        require(len(meta) == 1, "invalid_schema")
+        owner, self.namespace, last = meta[0]
         require(owner == self.owner, "wrong_owner")
         require(self.clock() >= last, "clock_rollback")
         db.execute("UPDATE meta SET last_seen=?", (self.clock(),))
@@ -170,6 +173,7 @@ class Vault:
         )
         try:
             self.keys.put(key_id, key)
+            require(self.keys.get(key_id) == key, "key_write_failed")
             self.checkpoint("key_written")
             self.db.execute(
                 "UPDATE profiles SET state='active',ciphertext=? WHERE slot=?", (blob, slot)
@@ -193,6 +197,9 @@ class Vault:
         aad = self.aad(slot, key_id, expires)
         record = open_record(key, aad, blob)
         require(record["claim"] == claim and record["expires"] == expires, "integrity_failure")
+        require(
+            record["accepted"] is True and record["raw_retention"] is False, "integrity_failure"
+        )
         return slot, key, aad, record
 
     def read(self, claim):

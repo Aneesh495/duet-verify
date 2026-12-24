@@ -4,7 +4,7 @@ from dataclasses import asdict
 
 import numpy as np
 
-from .domain import Consent, Mode, Request, require
+from .domain import Consent, Fault, Mode, Request, require
 from .quality import MIN_QUALITY, inspect
 
 POLICY = 1
@@ -76,7 +76,9 @@ class Lab:
         )
         require(not request.evaluate or record["evaluate"], "evaluation_denied")
         samples, qualities, error = self._capture(request.mode, sensors, record["devices"])
-        require(self.vault.clock() < record["expires"], "expired")
+        if self.vault.clock() >= record["expires"]:
+            self.vault.erase(request.claim)
+            raise Fault("expired")
         result = {"quality": qualities, "mode": request.mode.value}
         if error:
             result.update(outcome="abstain", reason=error)
@@ -93,6 +95,57 @@ class Lab:
         if request.evaluate:
             self.vault.update_counts(request.claim, result["outcome"])
         return result
+
+    def audit(self, claim):
+        record = self.vault.read(claim)
+        return {
+            key: record[key]
+            for key in (
+                "policy",
+                "accepted",
+                "created",
+                "expires",
+                "mode",
+                "evaluate",
+                "single",
+                "raw_retention",
+                "devices",
+                "model",
+            )
+        }
+
+    def summary(self, claims):
+        require(10 <= len(claims) <= 256 and len(set(claims)) == len(claims), "invalid_cohort")
+        records = [self.vault.read(claim) for claim in claims]
+        require(
+            all(row["evaluate"] and sum(row["counts"].values()) for row in records),
+            "evaluation_denied",
+        )
+        first = records[0]
+        require(
+            all(
+                (row["model"], row["devices"], row["mode"], row["single"])
+                == (first["model"], first["devices"], first["mode"], False)
+                for row in records
+            ),
+            "mixed_cohort",
+        )
+        totals = {key: sum(row["counts"][key] for row in records) for key in OUTCOMES}
+        require(
+            all(
+                sum(row["counts"][key] > 0 for row in records) >= 5
+                for key in OUTCOMES
+                if totals[key]
+            ),
+            "small_cell",
+        )
+        return {
+            "schema": 1,
+            "profiles": len(records),
+            "mode": first["mode"],
+            "source": next(iter(first["devices"].values()))["kind"],
+            "outcomes": totals,
+        }
 
     def erase(self, claim):
         self.vault.erase(claim)
