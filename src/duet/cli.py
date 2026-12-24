@@ -40,6 +40,12 @@ def parser():
         if command == "enroll":
             action.add_argument("--hours", type=int, default=24)
             action.add_argument("--allow-single", action="store_true")
+    camera = actions.add_parser("camera-test")
+    camera.add_argument("--face-device", required=True)
+    checks = camera.add_mutually_exclusive_group(required=True)
+    checks.add_argument("--inert-target", action="store_true")
+    checks.add_argument("--permission-only", action="store_true")
+    checks.add_argument("--transport-only", action="store_true")
     private = actions.add_parser("study")
     private.add_argument("manifest", type=Path)
     private.add_argument("approved_sha256")
@@ -106,10 +112,39 @@ def execute(options):
 
         return verify(options.evidence)
     app = None
-    if command in ("desktop", "devices") or getattr(options, "source", None) == "live":
+    if (
+        command in ("desktop", "devices", "camera-test")
+        or getattr(options, "source", None) == "live"
+    ):
         from PySide6.QtWidgets import QApplication
 
         app = QApplication.instance() or QApplication([])
+        if command == "camera-test":
+            from .camera_test import diagnose
+
+            if options.transport_only:
+                from .live import take_photo
+
+                height, width = take_photo(options.face_device, transport_only=True)
+                return {
+                    "outcome": "frame_delivered",
+                    "source": "live",
+                    "channel": "face",
+                    "frames": 1,
+                    "width": width,
+                    "height": height,
+                    "pixels_read": False,
+                    "raw_retention": False,
+                    "profile_created": False,
+                }
+            if options.permission_only:
+                from .live import camera_permission, cameras
+
+                require(options.face_device in cameras(), "device_changed")
+                camera_permission()
+                return {"outcome": "camera_permission_granted", "frames": 0}
+
+            return diagnose(options.face_device, options.inert_target)
         if command == "devices":
             from .live import devices
 
