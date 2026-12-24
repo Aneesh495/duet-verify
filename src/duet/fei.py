@@ -4,21 +4,15 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import tempfile
 from zipfile import ZipFile
 
 import numpy as np
-from safetensors.torch import save_file
 
 from .adapters import decode
-from .calibration import fit_scores, logistic
 from .domain import Frame, Source, require
-from .experiment import compare, load_weights
-from .metrics import summarize
-from .quality import MIN_QUALITY, inspect
-from .replay import verify_metrics
-from .split import SEEDS, TARGET, fingerprint
-from .train import fit
+from .quality import inspect
+from .split import SEEDS, TARGET
+from .single import train_study, verify_study
 
 SOURCE = "https://fei.edu.br/~cet/facedatabase.html"
 ARCHIVES = {
@@ -86,97 +80,14 @@ def paired(frames, subjects):
     return images, grades
 
 
-def similarities(model, data):
-    if model is not None:
-        scores, grades = compare(model, data)
-    else:
-        images, quality = data
-        vectors = images.reshape(len(images), 2, -1).astype("float64")
-        vectors /= np.linalg.norm(vectors, axis=2, keepdims=True)
-        scores = vectors[:, 0] @ vectors[:, 1].T
-        grades = np.minimum(quality[:, 0, None], quality[None, :, 1])
-    return scores, grades >= MIN_QUALITY
-
-
-def evaluate(model, data):
-    scores, valid = similarities(model, data["calibration"])
-    calibration = fit_scores(scores, valid)
-    test, eligible = similarities(model, data["test"])
-    probabilities = logistic(test, calibration)
-    metrics = summarize(probabilities, eligible, calibration["threshold"])
-    verify_metrics(metrics, probabilities, eligible, calibration["threshold"])
-    return {"calibration": calibration, "test": metrics}
-
-
-def train(folder, destination):
-    require(not destination.exists(), "duplicate_destination")
-    design = plan()
-    data = read_aligned(folder)
-    with tempfile.TemporaryDirectory(dir=destination.parent) as temp:
-        root = Path(temp) / "private"
-        root.mkdir(mode=0o700)
-        (root / "split.json").write_text(json.dumps(design, indent=2))
-        runs = []
-        for seed in SEEDS:
-            network, log = fit(*data["train"], "face", seed)
-            path = root / f"face-{seed}.safetensors"
-            save_file(network.state_dict(), path)
-            log["sha256"] = digest(path)
-            runs.append({"training": log, **evaluate(network, data)})
-            print("fit", seed, log["steps"], "steps", flush=True)
-        result = {
-            "schema": 1,
-            "source": SOURCE,
-            "channel": "face",
-            "split_sha256": fingerprint(design),
-            "subjects": {key: len(value[0]) for key, value in data.items()},
-            "device_count": None,
-            "device_disjoint": False,
-            "runs": runs,
-            "pixel_baseline": evaluate(None, data),
-        }
-        (root / "report.json").write_text(json.dumps(result, indent=2, allow_nan=False))
-        require(not destination.exists(), "duplicate_destination")
-        root.rename(destination)
-    return result
-
-
-def verify(folder, destination):
-    require(
-        json.loads((destination / "split.json").read_text()) == json.loads(json.dumps(plan())),
-        "split_changed",
-    )
-    data = read_aligned(folder)
-    result = json.loads((destination / "report.json").read_text())
-    require(
-        result["split_sha256"] == fingerprint(plan())
-        and result["source"] == SOURCE
-        and result["device_count"] is None
-        and result["device_disjoint"] is False,
-        "invalid_provenance",
-    )
-    require([row["training"]["seed"] for row in result["runs"]] == list(SEEDS), "missing_seed")
-    for row in result["runs"]:
-        log = row["training"]
-        require(log["steps"] == 360 and log["channel"] == "face", "invalid_training")
-        network = load_weights(destination / f"face-{log['seed']}.safetensors", log["sha256"])
-        actual = evaluate(network, data)
-        require(
-            actual["calibration"] == row["calibration"] and actual["test"] == row["test"],
-            "replay_mismatch",
-        )
-    require(evaluate(None, data) == result["pixel_baseline"], "replay_mismatch")
-    return {"outcome": "verified", "seeds": len(SEEDS), "source": SOURCE, "channel": "face"}
-
-
 def main():
     parser = argparse.ArgumentParser(description="FEI private aligned face study")
     parser.add_argument("action", choices=["train", "verify"])
     parser.add_argument("archives", type=Path)
     parser.add_argument("destination", type=Path)
     options = parser.parse_args()
-    action = train if options.action == "train" else verify
-    print(json.dumps(action(options.archives, options.destination), indent=2))
+    action = train_study if options.action == "train" else verify_study
+    print(json.dumps(action(plan(), read_aligned(options.archives), options.destination), indent=2))
 
 
 if __name__ == "__main__":
