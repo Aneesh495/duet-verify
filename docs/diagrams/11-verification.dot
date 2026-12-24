@@ -1,0 +1,11 @@
+digraph "verification" {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.28, ranksep=0.45]
+  node [shape=box, style="filled,rounded", fillcolor="#eaf5f2", color="#1b6f6c", fontcolor="#173d46", fontname="Helvetica", fontsize=12, margin="0.14,0.10"]
+  edge [color="#47646e", arrowsize=0.7]
+  "Operator trace" -> "Evidence digest";
+  "Evidence digest" -> "Replay";
+  "Weights and split" -> "Replay";
+  "Replay" -> "Recomputed metrics";
+  "Altered evidence" -> "Replay";
+  "Replay" -> "Rejected";
+}
