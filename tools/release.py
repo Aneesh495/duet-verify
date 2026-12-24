@@ -88,6 +88,17 @@ def main():
             raise SystemExit("Consent check failed")
     shutil.copy(ROOT / "src/duet/assets/experiment.json", out / "experiment.json")
     shutil.copy(ROOT / "uv.lock", out / "uv.lock")
+    platform = ROOT / "work/linux-platform.json"
+    proof = json.loads(platform.read_text())
+    if (
+        proof["revision"] != sha
+        or proof["retired"] is not True
+        or proof["restart"] != "match"
+        or proof["after_erase"] != "unknown_claim"
+        or proof["virtual_reader"]["pixel_match"] is not True
+    ):
+        raise SystemExit("Linux platform verification mismatch")
+    shutil.copy(platform, out / platform.name)
     for name in ("camera.json", "fei-face.json", "unsw-print.json", "unsw-expanded.json"):
         shutil.copy(ROOT / "docs/evidence" / name, out / name)
     notes = (

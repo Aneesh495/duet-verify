@@ -32,7 +32,15 @@ jobs:
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/duet-runtime"
           install -d -m 700 "$XDG_DATA_HOME" "$XDG_RUNTIME_DIR"
           curl -fsSL --max-time 30 --max-filesize 1000000 -o "$RUNNER_TEMP/whorl.png" https://gitlab.freedesktop.org/libfprint/libfprint/-/raw/v1.94.7/examples/prints/whorl.png
-          dbus-run-session -- .venv/bin/python tools/linux_probe.py "$RUNNER_TEMP/whorl.png"
+          dbus-run-session -- .venv/bin/python tools/linux_probe.py "$RUNNER_TEMP/whorl.png" > "$RUNNER_TEMP/linux-platform.json"
+          cat "$RUNNER_TEMP/linux-platform.json"
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        if: github.ref_type == 'tag'
+        with:
+          name: platform
+          path: ${{ runner.temp }}/linux-platform.json
+          if-no-files-found: error
+          retention-days: 3
   build:
     if: github.ref_type == 'tag'
     needs: platform
@@ -55,6 +63,10 @@ jobs:
           sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 libdbus-1-3 libpulse0 libxcb-cursor0 libxcb-xinerama0 libxkbcommon-x11-0
       - run: make bootstrap
       - run: make test
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53
+        with:
+          name: platform
+          path: work
       - run: make release
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:

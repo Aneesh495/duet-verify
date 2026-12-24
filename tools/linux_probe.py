@@ -125,6 +125,7 @@ def main():
         )
         result = check(Path(tmp))
         result["virtual_reader"] = virtual_capture(Path(tmp))
+    result["revision"] = os.environ.get("GITHUB_SHA", "unversioned")
     print(json.dumps(result, indent=2))
 
 

@@ -54,11 +54,11 @@ Fusion improved true accepts for these generated occlusions. The isolated print 
 
 | Gate | Evidence | Open work |
 | --- | --- | --- |
-| G01 | Consent tests, encrypted restart, Keychain retirement and interrupted deletion | Linux Secret Service and participant audit |
+| G01 | Consent tests, encrypted restart, macOS Keychain and Linux Secret Service retirement, interrupted deletion | Participant audit |
 | G02 | Six synthetic fits and real single-channel face and print studies | Device-disjoint splits and a paired corpus |
 | G03 | Generated lighting, occlusion and simulator settings | Real acquisition, enrollment age, skin tone and cross-device cohorts |
 | G04 | Paired comparison, explicit single-channel permission, missing and poor input | Real paired performance |
 | G05 | Cross-slot rejection, keyed erasure, summary restrictions and replay controls | Independent audit with approved study inputs |
-| G06 | Offline ingest, live Mac camera lifecycle with an inert target, scanner interface | Fingerprint hardware, participant testing and rights-cleared real checkpoints |
+| G06 | Offline ingest, live Mac camera lifecycle with an inert target, virtual libfprint image capture | Fingerprint hardware, participant testing and rights-cleared real checkpoints |
 
 The project is a prerelease. The flagship source and history requirements remain open.

@@ -34,6 +34,12 @@ Offline files remain under operator control. Duet reads PNG, JPEG and PGM images
 
 For macOS camera permissions and inert tests, follow the [camera runbook](camera.md). `duet devices` enumerates Qt cameras and Linux libfprint imaging devices. Pass the exact returned ID in `--face-device` or `--print-device` with `--source live`. The desktop offers equivalent selectors. The camera captures a single frame, subject to OS permission. The scanner path requires libfprint 2 and a device advertising image capture. A match-on-device sensor cannot supply images to this adapter. No Apple biometric APIs are wired.
 
+## Linux integration coverage
+
+The [platform probe](../tools/linux_probe.py) runs in a disposable D-Bus session on Ubuntu 24.04. It creates a private GNOME Keyring, enrolls synthetic geometry, verifies from another CLI process, erases the profile and checks that the key is gone. The [hosted check](https://github.com/Aneesh495/duet-verify/actions/runs/51673399255) also enumerated libfprint and compared the pixels returned from its virtual imaging driver against an [upstream public-domain fixture](https://gitlab.freedesktop.org/libfprint/libfprint/-/tree/v1.94.7/examples/prints).
+
+The original geometry fixture failed the driver’s minutiae check. The test uses the upstream sample for transport coverage. No physical fingerprint device was attached to the runner. A successful virtual test establishes the image contract only.
+
 ## Failure and recovery
 
 | Result | Operator action |
