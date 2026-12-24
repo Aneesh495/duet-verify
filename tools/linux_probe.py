@@ -85,7 +85,9 @@ def virtual_capture(root):
             source.sendall(struct.pack("ii", 96, 96) + expected.tobytes())
             data, error = process.communicate(timeout=10)
             if process.returncode:
-                raise RuntimeError("libfprint capture failed")
+                raise RuntimeError(
+                    f"libfprint capture failed ({process.returncode}): {error.decode()[-1600:]}"
+                )
     finally:
         if process.poll() is None:
             process.kill()
