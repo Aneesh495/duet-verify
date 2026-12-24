@@ -96,7 +96,7 @@ def frame_pixels(frame):
 
 
 def take_photo(identifier, *, transport_only=False):
-    from PySide6.QtCore import QEventLoop, QTimer
+    from PySide6.QtCore import QElapsedTimer, QEventLoop, QTimer
     from PySide6.QtMultimedia import QCamera, QMediaCaptureSession, QVideoSink
 
     inputs = cameras()
@@ -112,9 +112,10 @@ def take_photo(identifier, *, transport_only=False):
     timer.setSingleShot(True)
     timer.timeout.connect(loop.quit)
     output = []
+    settling = QElapsedTimer()
 
     def receive(frame):
-        if output or not frame.isValid():
+        if output or not frame.isValid() or settling.elapsed() < 1200:
             return
         try:
             if transport_only:
@@ -137,6 +138,7 @@ def take_photo(identifier, *, transport_only=False):
     camera.errorOccurred.connect(loop.quit)
     try:
         timer.start(10000)
+        settling.start()
         camera.start()
         if not output:
             loop.exec()
