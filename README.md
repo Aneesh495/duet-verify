@@ -2,7 +2,7 @@
 
 Duet Verify is a desktop and command-line research lab for one-to-one face and fingerprint comparisons. An operator chooses a local profile, confirms consent, and selects a capture source. A comparison can match, return a nonmatch, or abstain. The lab has no account access, surveillance or identity search.
 
-The current preview trains on generated portraits and ridge fields. Its calibrated decisions apply to those shapes. Offline and live inputs can produce cosine similarities with an explicit `uncalibrated_source` abstention. No volunteer captures enter training.
+The operator model trains on generated portraits and ridge fields. Its calibrated decisions apply to those shapes. The separate research studies train from scratch on real face and print images. Offline and live inputs can produce cosine similarities with an explicit `uncalibrated_source` abstention. No volunteer captures enter training.
 
 ![Consent and acquisition](docs/diagrams/01-consent.svg)
 
@@ -42,7 +42,7 @@ Fusion improved true accepts for these generated occlusions. The isolated print 
 
 ## Guides
 
-- [FEI face study](docs/fei.md) and [macOS camera testing](docs/camera.md)
+- [FEI face study](docs/fei.md), [optical print study](docs/unsw.md) and [macOS camera testing](docs/camera.md)
 - [Operator workflow and recovery](docs/operator.md)
 - [Data contracts and approved studies](docs/data.md)
 - [Research protocol, reproducibility and limits](docs/research.md)
@@ -55,7 +55,7 @@ Fusion improved true accepts for these generated occlusions. The isolated print 
 | Gate | Evidence | Open work |
 | --- | --- | --- |
 | G01 | Consent tests, encrypted restart, Keychain retirement and interrupted deletion | Linux Secret Service and participant audit |
-| G02 | Six synthetic fits and three real FEI face fits | Real fingerprint training and device-disjoint splits |
+| G02 | Six synthetic fits and real single-channel face and print studies | Device-disjoint splits and a paired corpus |
 | G03 | Generated lighting, occlusion and simulator settings | Real acquisition, enrollment age, skin tone and cross-device cohorts |
 | G04 | Paired comparison, explicit single-channel permission, missing and poor input | Real paired performance |
 | G05 | Cross-slot rejection, keyed erasure, summary restrictions and replay controls | Independent audit with approved study inputs |

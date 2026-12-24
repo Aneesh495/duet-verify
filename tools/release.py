@@ -88,6 +88,8 @@ def main():
             raise SystemExit("Consent check failed")
     shutil.copy(ROOT / "src/duet/assets/experiment.json", out / "experiment.json")
     shutil.copy(ROOT / "uv.lock", out / "uv.lock")
+    for name in ("camera.json", "fei-face.json", "unsw-print.json", "unsw-expanded.json"):
+        shutil.copy(ROOT / "docs/evidence" / name, out / name)
     notes = (
         (ROOT / "docs/preview.md")
         .read_text()

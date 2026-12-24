@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "source": "https://zenodo.org/records/10432121",
+  "channel": "print",
+  "split_sha256": "4238979dd9460aaca1189eaab70181997f405c28bc0194df2214f365fd432dec",
+  "subjects": {
+    "train": 48,
+    "calibration": 51,
+    "test": 51
+  },
+  "device_count": 1,
+  "device_disjoint": false,
+  "runs": [
+    {
+      "training": {
+        "channel": "print",
+        "seed": 17,
+        "initialization_seed": 10017,
+        "initial_sha256": "c9d0d9777edc25c409d2fa9f9950321f83b9050e2018186605db7dac5c72fc95",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 2.825878620147705,
+        "last_loss": 0.01015273667871952,
+        "eligible_subjects": 436,
+        "rejected_subjects": 44,
+        "sha256": "a8bb7e372d3e942e9b452212cd0503012d0eb8e3bcbd98e860d40c4aac5b64b0"
+      },
+      "calibration": {
+        "slope": 6.794214040646168,
+        "intercept": -0.9884102386910435,
+        "threshold": 0.848779516146986,
+        "target": 0.01,
+        "genuine": 49,
+        "impostor": 2352,
+        "accepted_impostor": 23
+      },
+      "test": {
+        "far": 0.0092,
+        "frr": 0.6799999999999999,
+        "tar": 0.32,
+        "false_accept": 23,
+        "true_accept": 16,
+        "genuine": 50,
+        "impostor": 2500,
+        "auc": 0.800312,
+        "eer": 0.3016,
+        "threshold": 0.848779516146986,
+        "subjects": 51,
+        "abstained_genuine": 1,
+        "abstained_impostor": 50,
+        "ci95": {
+          "far": [
+            0.004035830803655254,
+            0.018072938219104433
+          ],
+          "frr": [
+            0.5510204081632653,
+            0.808425245098039
+          ],
+          "tar": [
+            0.1915747549019608,
+            0.4489795918367347
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    },
+    {
+      "training": {
+        "channel": "print",
+        "seed": 67,
+        "initialization_seed": 10067,
+        "initial_sha256": "c065d8b2b77299117d918eb3315ae0af9d3e57adef70ade0a2229d4ef8572f75",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 2.0558133125305176,
+        "last_loss": 0.008665263652801514,
+        "eligible_subjects": 436,
+        "rejected_subjects": 44,
+        "sha256": "07d12e69893fae12eb8a65a3303765328352229a312c5f7fea6a2415560fbf5f"
+      },
+      "calibration": {
+        "slope": 6.232828118070308,
+        "intercept": -0.8513476037555738,
+        "threshold": 0.8202064891407681,
+        "target": 0.01,
+        "genuine": 49,
+        "impostor": 2352,
+        "accepted_impostor": 23
+      },
+      "test": {
+        "far": 0.01,
+        "frr": 0.6799999999999999,
+        "tar": 0.32,
+        "false_accept": 25,
+        "true_accept": 16,
+        "genuine": 50,
+        "impostor": 2500,
+        "auc": 0.8577279999999999,
+        "eer": 0.22,
+        "threshold": 0.8202064891407681,
+        "subjects": 51,
+        "abstained_genuine": 1,
+        "abstained_impostor": 50,
+        "ci95": {
+          "far": [
+            0.0038848261871173113,
+            0.016991634794473298
+          ],
+          "frr": [
+            0.549969987995198,
+            0.8020588235294117
+          ],
+          "tar": [
+            0.19794117647058823,
+            0.45003001200480186
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    },
+    {
+      "training": {
+        "channel": "print",
+        "seed": 149,
+        "initialization_seed": 10149,
+        "initial_sha256": "cebe88b2e13d75bd7a51b08af115c111ae8d22006921b2098970da77a3ddab0c",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 2.4843368530273438,
+        "last_loss": 0.009784849360585213,
+        "eligible_subjects": 436,
+        "rejected_subjects": 44,
+        "sha256": "dcf30138fe2d7f334c96f1b29bc3bde253036a0944c27282757aa2c077739a6e"
+      },
+      "calibration": {
+        "slope": 6.668226077320755,
+        "intercept": -0.896106164908883,
+        "threshold": 0.8556351525772878,
+        "target": 0.01,
+        "genuine": 49,
+        "impostor": 2352,
+        "accepted_impostor": 23
+      },
+      "test": {
+        "far": 0.0096,
+        "frr": 0.6599999999999999,
+        "tar": 0.34,
+        "false_accept": 24,
+        "true_accept": 17,
+        "genuine": 50,
+        "impostor": 2500,
+        "auc": 0.8396719999999999,
+        "eer": 0.22,
+        "threshold": 0.8556351525772878,
+        "subjects": 51,
+        "abstained_genuine": 1,
+        "abstained_impostor": 50,
+        "ci95": {
+          "far": [
+            0.0030200248694484573,
+            0.017850720658888125
+          ],
+          "frr": [
+            0.5306122448979591,
+            0.7755102040816326
+          ],
+          "tar": [
+            0.22448979591836735,
+            0.46938775510204084
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    }
+  ],
+  "pixel_baseline": {
+    "calibration": {
+      "slope": 4.555405547488472,
+      "intercept": -2.272659405866356,
+      "threshold": 0.7575259503018207,
+      "target": 0.01,
+      "genuine": 49,
+      "impostor": 2352,
+      "accepted_impostor": 23
+    },
+    "test": {
+      "far": 0.0084,
+      "frr": 0.6799999999999999,
+      "tar": 0.32,
+      "false_accept": 21,
+      "true_accept": 16,
+      "genuine": 50,
+      "impostor": 2500,
+      "auc": 0.8033760000000001,
+      "eer": 0.2872,
+      "threshold": 0.7575259503018207,
+      "subjects": 51,
+      "abstained_genuine": 1,
+      "abstained_impostor": 50,
+      "ci95": {
+        "far": [
+          0.0018575200185679472,
+          0.01758863040800132
+        ],
+        "frr": [
+          0.5442843137254902,
+          0.8
+        ],
+        "tar": [
+          0.2,
+          0.4557156862745096
+        ]
+      },
+      "bootstrap_draws": 300
+    }
+  },
+  "train_finger_pairs": 480
+}
