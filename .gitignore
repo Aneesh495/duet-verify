@@ -1,4 +1,6 @@
 .venv/
+.uv-cache/
+work/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
