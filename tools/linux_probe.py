@@ -1,6 +1,10 @@
 """Integration probe for a disposable Linux runner inside a private D-Bus session."""
 
 import json
+import os
+import socket
+import struct
+import time
 from pathlib import Path
 import secrets
 import sqlite3
@@ -9,7 +13,8 @@ import sys
 import tempfile
 
 from duet.keys import SecretService
-from duet.live import call_reader
+from duet.live import call_reader, decode_reader
+from duet.synthetic import generate
 
 
 def cli(root, *args):
@@ -52,6 +57,45 @@ def check(root):
     }
 
 
+def virtual_capture(root):
+    # Exercise the real libfprint imaging driver on its synthetic CI fixture.
+    path = root / "virtual-image.sock"
+    os.environ["FP_VIRTUAL_IMAGE"] = str(path)
+    devices = call_reader()
+    if len(devices) != 1:
+        raise RuntimeError("Expected one virtual image device")
+    device = next(iter(devices))
+    expected = generate("print", 17, 0).pixels
+    process = subprocess.Popen(
+        [sys.executable, "-I", "-m", "duet.reader", device],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as source:
+            deadline = time.monotonic() + 6
+            while True:
+                try:
+                    source.connect(str(path))
+                    break
+                except (FileNotFoundError, ConnectionRefusedError):
+                    if process.poll() is not None or time.monotonic() >= deadline:
+                        raise RuntimeError("Virtual reader unavailable")
+                    time.sleep(0.05)
+            source.sendall(struct.pack("ii", 96, 96) + expected.tobytes())
+            data, error = process.communicate(timeout=10)
+            if process.returncode:
+                raise RuntimeError("libfprint capture failed")
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait(timeout=5)
+    decoded = decode_reader(data)
+    if not (decoded == expected).all():
+        raise RuntimeError("Virtual image mismatch")
+    return {"source": "libfprint virtual image", "width": 96, "height": 96, "pixel_match": True}
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run(
@@ -62,6 +106,7 @@ def main():
             check=True,
         )
         result = check(Path(tmp))
+        result["virtual_reader"] = virtual_capture(Path(tmp))
     print(json.dumps(result, indent=2))
 
 
