@@ -71,7 +71,8 @@ def check_manifest(manifest):
     for subject in subjects:
         require(
             type(subject) is dict
-            and set(subject) == {"id", "split", "consent", "attributes", "face", "print"},
+            and set(subject)
+            == {"id", "split", "consent", "attributes", "face", "print", "self_reported"},
             "invalid_subject",
         )
         require(subject["consent"] is True, "consent_required")
@@ -81,6 +82,10 @@ def check_manifest(manifest):
         seen.add(name)
         counts[split] += 1
         attrs = subject["attributes"]
+        require(
+            type(subject["self_reported"]) is bool and (not attrs or subject["self_reported"]),
+            "missing_self_report",
+        )
         require(
             type(attrs) is dict
             and set(attrs) <= set(ATTRIBUTES)
@@ -133,6 +138,7 @@ def read_corpus(path, approval):
         for group in GROUPS
     }
     positions = Counter()
+    now_seen = set()
     total_bytes = 0
     for subject in manifest["subjects"]:
         group = subject["split"]
@@ -147,6 +153,9 @@ def read_corpus(path, approval):
                 require(sha(sample) == item["sha256"], "sample_changed")
                 frame = Frame(Source(channel, item["device"], "offline"), decode(sample))
                 pixels, quality = inspect(frame)
+                digest = sha(pixels.tobytes())
+                require(digest not in now_seen, "sample_leakage")
+                now_seen.add(digest)
                 images[index, capture, 0] = pixels
                 grades[index, capture] = quality.grade
     return manifest, data

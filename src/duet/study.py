@@ -12,6 +12,7 @@ from safetensors.torch import save_file
 from .corpus import ATTRIBUTES, CHANNELS, read_corpus
 from .domain import require
 from .experiment import calibrate, evaluate
+from .quality import MIN_QUALITY
 from .split import SEEDS, TARGET
 from .train import fit
 
@@ -28,8 +29,10 @@ def strata(rows, data, models, calibration):
             label = "same" if a["device"] == b["device"] else "cross"
             groups[channel + "_device", label].append(index)
     summaries = {}
+    suppressed = set()
     for (attribute, label), indices in groups.items():
         if len(indices) < 50:
+            suppressed.add(attribute)
             continue
         subset = {
             channel: (images[indices], grades[indices])
@@ -37,13 +40,20 @@ def strata(rows, data, models, calibration):
         }
         if (
             np.sum(
-                np.logical_and.reduce([grades.min(axis=1) >= 0.45 for _, grades in subset.values()])
+                np.logical_and.reduce(
+                    [grades.min(axis=1) >= MIN_QUALITY for _, grades in subset.values()]
+                )
             )
             < 50
         ):
+            suppressed.add(attribute)
             continue
         summaries.setdefault(attribute, {})[label] = evaluate(models, subset, calibration)
-    return summaries
+    return {
+        "supported": summaries,
+        "suppressed_attributes": sorted(suppressed),
+        "missing_attributes": sorted(set(ATTRIBUTES) - {key[0] for key in groups}),
+    }
 
 
 def study(path, approved_digest, destination):
@@ -72,6 +82,9 @@ def study(path, approved_digest, destination):
         "rights": manifest["rights"],
         "device_counts": device_counts,
         "target": TARGET,
+        "model_revision": hashlib.sha256(
+            b"".join(path.read_bytes() for path in sorted(Path(__file__).parent.glob("*.py")))
+        ).hexdigest(),
         "subjects": {k: len(v["face"][0]) for k, v in data.items()},
         "runs": [],
     }

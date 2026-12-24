@@ -8,6 +8,8 @@ from duet.adapters import Offline
 from duet.corpus import check_manifest, read_corpus
 from duet.domain import Fault
 from duet.synthetic import generate
+from duet.study import study
+from duet.train import fit
 
 
 def manifest():
@@ -24,7 +26,7 @@ def manifest():
     subjects = []
     for index in range(128):
         split = "train" if index < 32 else "calibration" if index < 80 else "test"
-        row = dict(id=f"p{index}", split=split, consent=True, attributes={})
+        row = dict(id=f"p{index}", split=split, consent=True, attributes={}, self_reported=False)
         for channel in ("face", "print"):
             row[channel] = [
                 dict(
@@ -64,6 +66,31 @@ def test_frozen_rights_and_partitions(tmp_path):
     path.write_text(json.dumps(doc))
     with pytest.raises(Fault, match="approval_mismatch"):
         read_corpus(path, "invalid")
+
+
+def test_study_uses_reviewed_sample_bytes(tmp_path, monkeypatch):
+    # Inert integration fixture. Keep the short run out of the published experiment.
+    doc = manifest()
+    for idx, row in enumerate(doc["subjects"]):
+        for channel in ("face", "print"):
+            for sample, capture in enumerate(row[channel]):
+                file = tmp_path / capture["file"]
+                Image.fromarray(generate(channel, idx + 1000, sample).pixels).save(file)
+                capture["sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(doc))
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    monkeypatch.setattr("duet.study.fit", lambda *args: fit(*args, steps=2))
+    out = tmp_path / "private"
+    study(path, digest, out)
+    report = json.loads((out / "study.json").read_text())
+    assert len(report["runs"]) == 3
+    assert report["device_counts"]["test"] == {"face": 1, "print": 1}
+    assert "skin_tone" in report["runs"][0]["strata"]["missing_attributes"]
+    assert "p0" not in json.dumps(report)
+    (tmp_path / "face0_0.png").write_bytes(b"changed")
+    with pytest.raises(Fault, match="sample_changed"):
+        read_corpus(path, digest)
 
 
 def test_offline_pixels_and_bounds(tmp_path):
