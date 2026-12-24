@@ -1,0 +1,1358 @@
+{
+  "schema": 1,
+  "source": "synthetic",
+  "plan": {
+    "schema": 1,
+    "partitions": {
+      "train": {
+        "start": 1000,
+        "stop": 1768,
+        "devices": [
+          0,
+          1
+        ]
+      },
+      "calibration": {
+        "start": 2000,
+        "stop": 2128,
+        "devices": [
+          2,
+          3
+        ]
+      },
+      "test": {
+        "start": 3000,
+        "stop": 3192,
+        "devices": [
+          4,
+          5
+        ]
+      }
+    },
+    "conditions": [
+      "normal",
+      "dim",
+      "occlusion"
+    ],
+    "target": 0.01,
+    "seeds": [
+      17,
+      67,
+      149
+    ],
+    "generator": "geometry-v1",
+    "license": "original synthetic shapes"
+  },
+  "training": [
+    {
+      "channel": "face",
+      "seed": 17,
+      "initialization_seed": 17,
+      "initial_sha256": "4cfca0757318901f42a8de9965feb7d4a4fe1360b2009a2a0e7e645185d24d4c",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 2.5159144401550293,
+      "last_loss": 0.06302658468484879,
+      "eligible_subjects": 768,
+      "rejected_subjects": 0,
+      "weights": "face-17.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "fbc13764b40c93827ba5b5c830d2ee4bb449eeafecbe66df0155397ba043b6bc",
+      "elapsed_seconds": 20.12
+    },
+    {
+      "channel": "face",
+      "seed": 67,
+      "initialization_seed": 67,
+      "initial_sha256": "b1c1622d642dde885078588970c7206d1e515d9d036f1147c5f4e6db44fde355",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 1.9418139457702637,
+      "last_loss": 0.038475558161735535,
+      "eligible_subjects": 768,
+      "rejected_subjects": 0,
+      "weights": "face-67.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "b46b84d306d1cf8f6f1756e65ac16bdef42e5fab88ad1b19aef6349f239c37a9",
+      "elapsed_seconds": 13.691
+    },
+    {
+      "channel": "face",
+      "seed": 149,
+      "initialization_seed": 149,
+      "initial_sha256": "62b59175a767d2753de1b2d058d5a071c9281a832a14f0330fc2fb75e2582f5f",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 2.799236297607422,
+      "last_loss": 0.059594325721263885,
+      "eligible_subjects": 768,
+      "rejected_subjects": 0,
+      "weights": "face-149.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "a10bd16463e6817eb9fb5e8e7b2e6775424d73b88d524606d9abb9b07c4554a5",
+      "elapsed_seconds": 13.745
+    },
+    {
+      "channel": "print",
+      "seed": 17,
+      "initialization_seed": 10017,
+      "initial_sha256": "c9d0d9777edc25c409d2fa9f9950321f83b9050e2018186605db7dac5c72fc95",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 2.19932222366333,
+      "last_loss": 0.016722440719604492,
+      "eligible_subjects": 748,
+      "rejected_subjects": 20,
+      "weights": "print-17.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "ac2ceaf191e589d75cdffa57316baa365686bc4ff2b26180b1a55eaae5fece70",
+      "elapsed_seconds": 28.052
+    },
+    {
+      "channel": "print",
+      "seed": 67,
+      "initialization_seed": 10067,
+      "initial_sha256": "c065d8b2b77299117d918eb3315ae0af9d3e57adef70ade0a2229d4ef8572f75",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 2.398214340209961,
+      "last_loss": 0.011308960616588593,
+      "eligible_subjects": 748,
+      "rejected_subjects": 20,
+      "weights": "print-67.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "f07c43cb142a8141a5e8edfe3af7a7ffc7956e64b0c772fe95d39da7952d5f2c",
+      "elapsed_seconds": 17.048
+    },
+    {
+      "channel": "print",
+      "seed": 149,
+      "initialization_seed": 10149,
+      "initial_sha256": "cebe88b2e13d75bd7a51b08af115c111ae8d22006921b2098970da77a3ddab0c",
+      "optimizer": "AdamW",
+      "batch_pairs": 32,
+      "steps": 360,
+      "first_loss": 2.331000566482544,
+      "last_loss": 0.016518237069249153,
+      "eligible_subjects": 748,
+      "rejected_subjects": 20,
+      "weights": "print-149.safetensors",
+      "split": "ad7d84bd8250a95b76bd9afcd60b70cb1332fb259494c17f8a256fbb9cc76189",
+      "sha256": "662fec85ae4336f6faa1dffa88088553884dd0824ac6f4bd0d73823d8105e20a",
+      "elapsed_seconds": 16.692
+    }
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "calibration": {
+        "face": {
+          "slope": 11.367870214380805,
+          "intercept": -6.975231552206536,
+          "threshold": 0.5817949085252846,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "print": {
+          "slope": 10.7034088346091,
+          "intercept": -5.71031996917195,
+          "threshold": 0.4378175245153721,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "both": {
+          "slope": 9.760206728774298,
+          "intercept": -5.0736728628504535,
+          "threshold": 0.15204823979472898,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        }
+      },
+      "results": {
+        "normal": {
+          "face": {
+            "far": 0.012573443008225616,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 428,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9998341145966382,
+            "eer": 0.005287896592244419,
+            "threshold": 0.5817949085252846,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.009791204066661856,
+                0.01591467480345266
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.007314923619271445,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 249,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999680682572933,
+            "eer": 0.0011750881316098707,
+            "threshold": 0.4378175245153721,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.0051793522342466125,
+                0.009747188451860253
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.011192714453584019,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 381,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.15204823979472898,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.00818625636720769,
+                0.014381281528312057
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "dim": {
+          "face": {
+            "far": 0.012804461643523788,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 450,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9998272634824177,
+            "eer": 0.005434782608695652,
+            "threshold": 0.5817949085252846,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.010029270181180699,
+                0.01613276347670977
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.0072274072387889824,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 254,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9999621124021417,
+            "eer": 0.0012235374459367175,
+            "threshold": 0.4378175245153721,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.004970798162207529,
+                0.009775223260696986
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.012292283177782836,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 432,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9999998453567435,
+            "eer": 2.845435920783064e-05,
+            "threshold": 0.15204823979472898,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.009740755071449402,
+                0.01579407739248357
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "occlusion": {
+          "face": {
+            "far": 0.0064591395401775555,
+            "frr": 0.5054347826086957,
+            "tar": 0.4945652173913043,
+            "false_accept": 227,
+            "true_accept": 91,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9360921277922386,
+            "eer": 0.14130434782608695,
+            "threshold": 0.5817949085252846,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.004369866904065418,
+                0.009112271301744398
+              ],
+              "frr": [
+                0.4401778329197684,
+                0.5856442448680351
+              ],
+              "tar": [
+                0.4143557551319648,
+                0.5598221670802316
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.007170498520373321,
+            "frr": 0.7771739130434783,
+            "tar": 0.22282608695652173,
+            "false_accept": 252,
+            "true_accept": 41,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9162104175120498,
+            "eer": 0.16691327111313453,
+            "threshold": 0.4378175245153721,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.001845832579017736,
+                0.01476557096814074
+              ],
+              "frr": [
+                0.7150273224043716,
+                0.8310844321691613
+              ],
+              "tar": [
+                0.16891556783083866,
+                0.2849726775956284
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.004325062599590257,
+            "frr": 0.40760869565217395,
+            "tar": 0.592391304347826,
+            "false_accept": 152,
+            "true_accept": 109,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9678591001989331,
+            "eer": 0.10326086956521739,
+            "threshold": 0.15204823979472898,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.0026190541536079606,
+                0.006166743423119607
+              ],
+              "frr": [
+                0.3404801610120759,
+                0.4814954725523485
+              ],
+              "tar": [
+                0.5185045274476514,
+                0.6595198389879241
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "same_device": {
+          "face": {
+            "far": 0.012573443008225616,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 428,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9997763181423389,
+            "eer": 0.004054054054054054,
+            "threshold": 0.5817949085252846,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.009269695498219512,
+                0.01610011889268438
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.007755581668625147,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 264,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999693455270015,
+            "eer": 0.0008813160987074031,
+            "threshold": 0.4378175245153721,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.005407677600737456,
+                0.010162811080137122
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.011515863689776733,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 392,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.15204823979472898,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.008514895288414011,
+                0.015077102981871975
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        }
+      }
+    },
+    {
+      "seed": 67,
+      "calibration": {
+        "face": {
+          "slope": 11.313350804335327,
+          "intercept": -6.842397024657603,
+          "threshold": 0.6035823891365631,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "print": {
+          "slope": 10.67878878393156,
+          "intercept": -5.672561995700801,
+          "threshold": 0.3859456197198702,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "both": {
+          "slope": 9.759339088695208,
+          "intercept": -5.077782410699036,
+          "threshold": 0.16983272847754077,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        }
+      },
+      "results": {
+        "normal": {
+          "face": {
+            "far": 0.010693301997649824,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 364,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.999903406478312,
+            "eer": 0.00381903642773208,
+            "threshold": 0.6035823891365631,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.0082209014612709,
+                0.01341593122716386
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.010193889541715628,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 347,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.999976370510397,
+            "eer": 0.000763807285546416,
+            "threshold": 0.3859456197198702,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007382077667467846,
+                0.013061744194537454
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.009195064629847238,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 313,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.16983272847754077,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007122597236323279,
+                0.011265673760422201
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "dim": {
+          "face": {
+            "far": 0.010727293421352152,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 377,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9999055129702392,
+            "eer": 0.0037559754154336445,
+            "threshold": 0.6035823891365631,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.008204757324072567,
+                0.013402862912538534
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.010015934441156385,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 352,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9999763395817458,
+            "eer": 0.0007398133394035967,
+            "threshold": 0.3859456197198702,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.007375188518190943,
+                0.012849228694074667
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.010101297518779877,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 355,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.16983272847754077,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.007749122685350589,
+                0.012527508117967682
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "occlusion": {
+          "face": {
+            "far": 0.009617573412246757,
+            "frr": 0.4184782608695652,
+            "tar": 0.5815217391304348,
+            "false_accept": 338,
+            "true_accept": 107,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.951305622086521,
+            "eer": 0.13043478260869565,
+            "threshold": 0.6035823891365631,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.007118345007666312,
+                0.012486010818330564
+              ],
+              "frr": [
+                0.3532608695652174,
+                0.4932640332640332
+              ],
+              "tar": [
+                0.5067359667359668,
+                0.6467391304347826
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.005577054404734805,
+            "frr": 0.2880434782608695,
+            "tar": 0.7119565217391305,
+            "false_accept": 196,
+            "true_accept": 131,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9872957471867299,
+            "eer": 0.051815388117459595,
+            "threshold": 0.3859456197198702,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.0032262312291648095,
+                0.007856954766306157
+              ],
+              "frr": [
+                0.22969517184942714,
+                0.3580601092896173
+              ],
+              "tar": [
+                0.6419398907103826,
+                0.7703048281505728
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.006003869792852265,
+            "frr": 0.17391304347826086,
+            "tar": 0.8260869565217391,
+            "false_accept": 211,
+            "true_accept": 152,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9922896418709608,
+            "eer": 0.04672205781925791,
+            "threshold": 0.16983272847754077,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.004149676629126768,
+                0.008266051774200367
+              ],
+              "frr": [
+                0.12670526986825328,
+                0.22767479435957697
+              ],
+              "tar": [
+                0.7723252056404231,
+                0.8732947301317467
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "same_device": {
+          "face": {
+            "far": 0.010252643948296123,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 349,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9998679622439074,
+            "eer": 0.0034958871915393656,
+            "threshold": 0.6035823891365631,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.008089238424755755,
+                0.01292189649627262
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.009870740305522914,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 336,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999755722168293,
+            "eer": 0.0006462984723854289,
+            "threshold": 0.3859456197198702,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007203354412647377,
+                0.012765983004220681
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.008783783783783784,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 299,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.16983272847754077,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.006897912275436494,
+                0.011124380917860189
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        }
+      }
+    },
+    {
+      "seed": 149,
+      "calibration": {
+        "face": {
+          "slope": 11.491873420020902,
+          "intercept": -7.081456335504702,
+          "threshold": 0.6057626951240617,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "print": {
+          "slope": 10.858877836730782,
+          "intercept": -5.596250121335417,
+          "threshold": 0.4301967809445692,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        },
+        "both": {
+          "slope": 9.777917660441968,
+          "intercept": -5.089299511301763,
+          "threshold": 0.16462721934864716,
+          "target": 0.01,
+          "genuine": 126,
+          "impostor": 16002,
+          "accepted_impostor": 160
+        }
+      },
+      "results": {
+        "normal": {
+          "face": {
+            "far": 0.009782608695652175,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 333,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9998686008787616,
+            "eer": 0.003936545240893067,
+            "threshold": 0.6057626951240617,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007178974510526457,
+                0.01279270363539093
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.009547591069330199,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 325,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999471529658203,
+            "eer": 0.0018507638072855464,
+            "threshold": 0.4301967809445692,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007374142603723243,
+                0.012266381593263554
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.010164512338425382,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 346,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.16462721934864716,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.007898497316555182,
+                0.012408937343927751
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "dim": {
+          "face": {
+            "far": 0.009646027771454587,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 339,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9998697903779729,
+            "eer": 0.003955155929888459,
+            "threshold": 0.6057626951240617,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.0070966948879984965,
+                0.012619784755947364
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.009646027771454587,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 339,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9999447923574065,
+            "eer": 0.0019064420669246528,
+            "threshold": 0.4301967809445692,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.007536692383159152,
+                0.012273783452375158
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.010784202139767812,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 379,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 1.0,
+            "eer": 0.0,
+            "threshold": 0.16462721934864716,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.008324955881563857,
+                0.013760455098939752
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "occlusion": {
+          "face": {
+            "far": 0.010357386751650353,
+            "frr": 0.48913043478260865,
+            "tar": 0.5108695652173914,
+            "false_accept": 364,
+            "true_accept": 94,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9474563967873791,
+            "eer": 0.11896767584793991,
+            "threshold": 0.6057626951240617,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.006859840396805007,
+                0.01556994006467814
+              ],
+              "frr": [
+                0.41842431761786597,
+                0.5687566057677789
+              ],
+              "tar": [
+                0.4312433942322211,
+                0.581575682382134
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.004097427725927612,
+            "frr": 0.5326086956521738,
+            "tar": 0.4673913043478261,
+            "false_accept": 144,
+            "true_accept": 86,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.976439481289403,
+            "eer": 0.07577395857045299,
+            "threshold": 0.4301967809445692,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.0013370327212802922,
+                0.007582968645497268
+              ],
+              "frr": [
+                0.4589890995968344,
+                0.6181678893820004
+              ],
+              "tar": [
+                0.3818321106179996,
+                0.5410109004031656
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.006715228773048031,
+            "frr": 0.26086956521739135,
+            "tar": 0.7391304347826086,
+            "false_accept": 236,
+            "true_accept": 136,
+            "genuine": 184,
+            "impostor": 35144,
+            "auc": 0.9889329553439761,
+            "eer": 0.05434782608695652,
+            "threshold": 0.16462721934864716,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 1528,
+            "ci95": {
+              "far": [
+                0.004025844945290572,
+                0.01066973437916531
+              ],
+              "frr": [
+                0.20156593406593407,
+                0.32690642843986
+              ],
+              "tar": [
+                0.6730935715601399,
+                0.7984340659340659
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        },
+        "same_device": {
+          "face": {
+            "far": 0.009224441833137486,
+            "frr": 0.005434782608695676,
+            "tar": 0.9945652173913043,
+            "false_accept": 314,
+            "true_accept": 183,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9997795113166096,
+            "eer": 0.005434782608695652,
+            "threshold": 0.6057626951240617,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.006591092047310574,
+                0.012402262413538178
+              ],
+              "frr": [
+                0.0,
+                0.016574585635359074
+              ],
+              "tar": [
+                0.9834254143646409,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "print": {
+            "far": 0.009195064629847238,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 313,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999687068921475,
+            "eer": 0.001410105757931845,
+            "threshold": 0.4301967809445692,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.006929394893257155,
+                0.011371667398612218
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          },
+          "both": {
+            "far": 0.010340775558166862,
+            "frr": 0.0,
+            "tar": 1.0,
+            "false_accept": 352,
+            "true_accept": 184,
+            "genuine": 184,
+            "impostor": 34040,
+            "auc": 0.9999998403412864,
+            "eer": 2.9377203290246768e-05,
+            "threshold": 0.16462721934864716,
+            "subjects": 192,
+            "abstained_genuine": 8,
+            "abstained_impostor": 2632,
+            "ci95": {
+              "far": [
+                0.008028819465794885,
+                0.012830748681358072
+              ],
+              "frr": [
+                0.0,
+                0.0
+              ],
+              "tar": [
+                1.0,
+                1.0
+              ]
+            },
+            "bootstrap_draws": 300
+          }
+        }
+      }
+    }
+  ]
+}

@@ -11,25 +11,6 @@ POLICY = 1
 OUTCOMES = ("match", "nonmatch", "abstain")
 
 
-class GeometryBaseline:
-    name = "geometry-baseline-v1"
-
-    def encode(self, channel, pixels):
-        if channel == "print":
-            pixels = np.hypot(*np.gradient(pixels))
-            pixels -= pixels.mean()
-        pooled = pixels.reshape(16, 4, 16, 4).mean(axis=(1, 3)).ravel()
-        return (pooled / np.linalg.norm(pooled)).tolist()
-
-    def decide(self, scores, qualities):
-        value = float(np.average(list(scores.values()), weights=list(qualities.values())))
-        return {
-            "score": value,
-            "threshold": 0.6,
-            "outcome": "match" if value >= 0.6 else "nonmatch",
-        }
-
-
 class Lab:
     def __init__(self, vault, model):
         self.vault = vault

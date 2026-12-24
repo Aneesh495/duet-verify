@@ -3,7 +3,8 @@ import pytest
 from duet.demo import demo, sensors
 from duet.domain import Consent, Fault, Mode, Request
 from duet.keys import EphemeralKeys
-from duet.lab import GeometryBaseline, Lab
+from duet.lab import Lab
+from duet.model import GeometryModel
 from duet.vault import Vault
 
 
@@ -29,7 +30,7 @@ def test_capture_requires_permission(monkeypatch):
     devices = sensors(1)
     monkeypatch.setattr(devices["face"], "capture", unexpected)
     with Vault(EphemeralKeys()).session() as vault:
-        lab = Lab(vault, GeometryBaseline())
+        lab = Lab(vault, GeometryModel())
         with pytest.raises(Fault, match="consent_required"):
             lab.enroll(Consent("a", Mode.BOTH, False), devices)
         lab.enroll(Consent("a", Mode.BOTH, True), sensors(0))

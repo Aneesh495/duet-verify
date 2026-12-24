@@ -2,7 +2,8 @@
 
 from .domain import Consent, Fault, Mode, Request
 from .keys import EphemeralKeys
-from .lab import GeometryBaseline, Lab
+from .lab import Lab
+from .model import GeometryModel
 from .synthetic import Geometry
 from .vault import Vault
 
@@ -17,7 +18,7 @@ def sensors(sample, condition="normal", subject=17):
 def demo(model=None):
     keys = EphemeralKeys()
     with Vault(keys, clock=lambda: 1800000000).session() as vault:
-        lab = Lab(vault, model or GeometryBaseline())
+        lab = Lab(vault, model or GeometryModel())
         consent = Consent("demo", Mode.BOTH, True, evaluate=True, single=True)
         request = Request("demo", Mode.BOTH, True, evaluate=True)
         steps = [
