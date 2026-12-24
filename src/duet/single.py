@@ -57,12 +57,14 @@ def train_study(design, data, destination):
             "source": design["source"],
             "channel": channel,
             "split_sha256": fingerprint(design),
-            "subjects": {key: len(value[0]) for key, value in data.items()},
+            "subjects": {key: len(value) for key, value in design["subjects"].items()},
             "device_count": design["device_count"],
             "device_disjoint": False,
             "runs": runs,
             "pixel_baseline": evaluate(None, data),
         }
+        if "training_fingers" in design:
+            result["train_finger_pairs"] = len(data["train"][0])
         (root / "report.json").write_text(json.dumps(result, indent=2, allow_nan=False))
         require(not destination.exists(), "duplicate_destination")
         root.rename(destination)
@@ -80,7 +82,8 @@ def verify_study(design, data, destination):
         result["split_sha256"] == fingerprint(design)
         and result["source"] == design["source"]
         and result["channel"] == channel
-        and result["subjects"] == {name: len(pair[0]) for name, pair in data.items()}
+        and result["subjects"] == {name: len(ids) for name, ids in design["subjects"].items()}
+        and result.get("train_finger_pairs", len(data["train"][0])) == len(data["train"][0])
         and result["device_count"] == design["device_count"]
         and result["device_disjoint"] is False,
         "invalid_provenance",

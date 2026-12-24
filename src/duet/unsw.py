@@ -23,13 +23,13 @@ IMAGE_BYTES = 308278
 FILTERS = ("-ssc-", "-ir!*_3_1.bmp", "-ir!*_3_2.bmp")
 
 
-def plan():
+def plan(expanded=False):
     # The first twenty inspected participants are reserved for development.
     development = list(range(100, 120))
     remaining = sorted(set(range(1, 151)) - set(development))
     order = development + np.random.default_rng(271).permutation(remaining).tolist()
     require(len(set(order)) == 150, "subject_leakage")
-    return {
+    design = {
         "schema": 1,
         "source": SOURCE,
         "archive_sha256": ARCHIVE_SHA,
@@ -48,6 +48,9 @@ def plan():
         "subjects": {"train": order[:48], "calibration": order[48:99], "test": order[99:]},
         "distribution": "private_weights",
     }
+    if expanded:
+        design["training_fingers"] = list(range(1, 11))
+    return design
 
 
 def check_inputs(folder):
@@ -63,23 +66,29 @@ def check_inputs(folder):
     return archive
 
 
-def order(archive):
+def order(archive, filters, design):
     listing = subprocess.run(
-        ["7zz", "l", "-slt", *FILTERS, archive],
+        ["7zz", "l", "-slt", *filters, archive],
         timeout=30,
         check=True,
         capture_output=True,
         text=True,
     )
     keys = [
-        (int(subject), int(sample))
-        for subject, sample in re.findall(
-            r"^Path = 2D Database/(\d+)_3_([12])\.bmp$",
+        (int(subject), int(finger), int(sample))
+        for subject, finger, sample in re.findall(
+            r"^Path = 2D Database/(\d+)_(\d+)_([12])\.bmp$",
             listing.stdout,
             re.MULTILINE | re.IGNORECASE,
         )
     ]
-    expected = {(user, idx) for user in range(1, 151) for idx in (1, 2)}
+    expected = {
+        (user, finger, idx)
+        for split, subjects in design["subjects"].items()
+        for user in subjects
+        for finger in training_fingers(design, split)
+        for idx in (1, 2)
+    }
     require(set(keys) == expected and len(keys) == len(expected), "missing_image")
     return keys
 
@@ -95,15 +104,28 @@ def normalize(raw):
     return image, quality.grade
 
 
-def read_optical(folder):
+def training_fingers(design, split):
+    if split == "train":
+        return design.get("training_fingers", [3])
+    return [3]
+
+
+def read_optical(folder, design):
     archive = check_inputs(folder)
-    keys = order(archive)
+    filters = list(FILTERS)
+    if "training_fingers" in design:
+        filters.extend(
+            f"-ir!{subject}_*_{sample}.bmp"
+            for subject in design["subjects"]["train"]
+            for sample in (1, 2)
+        )
+    keys = order(archive, filters, design)
     frames = {}
     seen = set()
-    # The pinned archive is solid. Extract only the 300 selected images to an in-memory
+    # The pinned archive is solid. Extract the selected images to an in-memory
     # stream, never into the checkout. A timeout bounds decompression.
     result = subprocess.run(
-        ["7zz", "x", "-so", *FILTERS, archive], capture_output=True, timeout=180, check=True
+        ["7zz", "x", "-so", *filters, archive], capture_output=True, timeout=180, check=True
     )
     require(len(result.stdout) == IMAGE_BYTES * len(keys), "invalid_archive")
     for index, key in enumerate(keys):
@@ -113,8 +135,12 @@ def read_optical(folder):
         seen.add(digest)
         frames[key] = (image, grade)
     data = {}
-    for split, subjects in plan()["subjects"].items():
-        pairs = [[frames[subject, idx] for idx in (1, 2)] for subject in subjects]
+    for split, subjects in design["subjects"].items():
+        pairs = [
+            [frames[subject, finger, idx] for idx in (1, 2)]
+            for subject in subjects
+            for finger in training_fingers(design, split)
+        ]
         images = np.stack([[p[0] for p in pair] for pair in pairs])[:, :, None]
         grades = np.array([[p[1] for p in pair] for pair in pairs])
         data[split] = (images, grades)
@@ -126,9 +152,15 @@ def main():
     parser.add_argument("action", choices=["train", "verify"])
     parser.add_argument("archives", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--expanded", action="store_true")
     options = parser.parse_args()
+    design = plan(options.expanded)
     action = train_study if options.action == "train" else verify_study
-    print(json.dumps(action(plan(), read_optical(options.archives), options.destination), indent=2))
+    print(
+        json.dumps(
+            action(design, read_optical(options.archives, design), options.destination), indent=2
+        )
+    )
 
 
 if __name__ == "__main__":
