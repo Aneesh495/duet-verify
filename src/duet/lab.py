@@ -1,6 +1,7 @@
 """Shared operator workflow. Capture starts only after scope and device checks."""
 
 from dataclasses import asdict
+import hashlib
 
 import numpy as np
 
@@ -26,7 +27,7 @@ class Lab:
         require(len({s.source.kind for s in sensors.values()}) <= 1, "mixed_sources")
         if set(sensors) != set(mode.channels):
             return {}, {}, "missing_modality"
-        samples, qualities = {}, {}
+        samples, qualities, inputs = {}, {}, {}
         for name in mode.channels:
             sensor = sensors[name]
             frame = sensor.capture()
@@ -35,16 +36,17 @@ class Lab:
             qualities[name] = asdict(quality)
             if quality.grade < MIN_QUALITY:
                 return {}, qualities, "low_quality"
+            inputs[name] = hashlib.sha256(pixels.tobytes()).hexdigest()
             samples[name] = self.model.encode(name, pixels)
-        return samples, qualities, None
+        return samples, qualities, inputs
 
     def enroll(self, consent: Consent, sensors):
         consent.check()
         self.vault.available(consent.claim)
         created = self.vault.clock()
-        samples, qualities, error = self._capture(consent.mode, sensors)
-        if error:
-            return {"outcome": "rejected", "reason": error, "quality": qualities}
+        samples, qualities, inputs = self._capture(consent.mode, sensors)
+        if not samples:
+            return {"outcome": "rejected", "reason": inputs, "quality": qualities}
         record = {
             "policy": POLICY,
             "claim": consent.claim,
@@ -60,6 +62,7 @@ class Lab:
             "devices": {name: asdict(sensor.source) for name, sensor in sensors.items()},
             "quality": qualities,
             "templates": samples,
+            "inputs": inputs,
         }
         self.vault.create(consent.claim, record)
         return {"outcome": "enrolled", "quality": qualities, "expires": record["expires"]}
@@ -75,13 +78,15 @@ class Lab:
             "scope_denied",
         )
         require(not request.evaluate or record["evaluate"], "evaluation_denied")
-        samples, qualities, error = self._capture(request.mode, sensors, record["devices"])
+        samples, qualities, inputs = self._capture(request.mode, sensors, record["devices"])
         if self.vault.clock() >= record["expires"]:
             self.vault.erase(request.claim)
             raise Fault("expired")
         result = {"quality": qualities, "mode": request.mode.value}
-        if error:
-            result.update(outcome="abstain", reason=error)
+        if not samples:
+            result.update(outcome="abstain", reason=inputs)
+        elif any(inputs[name] == record["inputs"][name] for name in samples):
+            result.update(outcome="abstain", reason="duplicate_input")
         else:
             scores = {
                 channel: float(np.dot(vector, record["templates"][channel]))
@@ -91,7 +96,11 @@ class Lab:
                 channel: min(qualities[channel]["grade"], record["quality"][channel]["grade"])
                 for channel in samples
             }
-            result.update(self.model.decide(scores, weights), similarities=scores)
+            result.update(similarities=scores)
+            if all(sensor.source.kind == "synthetic" for sensor in sensors.values()):
+                result.update(self.model.decide(scores, weights))
+            else:
+                result.update(outcome="abstain", reason="uncalibrated_source")
         if request.evaluate:
             self.vault.update_counts(request.claim, result["outcome"])
         return result
