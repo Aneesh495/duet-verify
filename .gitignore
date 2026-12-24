@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+*.dist-info/
+dist/
+build/
+*.sqlite*
+*.key
+*.pt
+*.safetensors
+.DS_Store
+.env
