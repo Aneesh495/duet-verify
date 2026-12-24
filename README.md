@@ -22,7 +22,7 @@ make verify
 
 The demo enrolls a pair, compares a fresh sample, rejects a blank portrait, abstains on a missing print, erases the profile, then checks that the claim is gone. The verifier independently recomputes scores, trial counts, ROC statistics and bootstrap intervals. It rejects eight altered transcripts even when their hashes have been refreshed. Use a new evidence path for each run, for example `make acceptance verify EVIDENCE=work/second.json`.
 
-Launch the desktop with `make desktop`. For the synthetic workflow, use an alias, shape ID 17 and sample 0. Confirm consent and enroll. Change to sample 1, confirm consent again and verify. Erase the profile from the same screen. The desktop displays quality and similarity only. Raw images stay in memory.
+On Ubuntu 24.04, install the [Qt runtime libraries](.github/workflows/release.yml) before running the tests or the desktop. Launch the desktop with `make desktop`. For the synthetic workflow, use an alias, shape ID 17 and sample 0. Confirm consent and enroll. Change to sample 1, confirm consent again and verify. Erase the profile from the same screen. The desktop displays quality and similarity only. Raw images stay in memory.
 
 ## Results
 
