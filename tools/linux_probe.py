@@ -1,6 +1,8 @@
 """Integration probe for a disposable Linux runner inside a private D-Bus session."""
 
 import json
+import hashlib
+import io
 import os
 import socket
 import struct
@@ -14,7 +16,8 @@ import tempfile
 
 from duet.keys import SecretService
 from duet.live import call_reader, decode_reader
-from duet.synthetic import generate
+from PIL import Image
+import numpy as np
 
 
 def cli(root, *args):
@@ -58,14 +61,22 @@ def check(root):
 
 
 def virtual_capture(root):
-    # Exercise the real libfprint imaging driver on its synthetic CI fixture.
+    # Use the upstream libfprint test fixture and a private virtual device.
     path = root / "virtual-image.sock"
     os.environ["FP_VIRTUAL_IMAGE"] = str(path)
     devices = call_reader()
     if len(devices) != 1:
         raise RuntimeError("Expected one virtual image device")
     device = next(iter(devices))
-    expected = generate("print", 17, 0).pixels
+    image = Path(sys.argv[1]).read_bytes()
+    if (
+        hashlib.sha256(image).hexdigest()
+        != "b957788d60d4d7f5527d455fa558707d127bed502118d4db3f8a44ac62b7ccda"
+    ):
+        raise RuntimeError("Upstream fixture changed")
+    with Image.open(io.BytesIO(image)) as png:
+        expected = np.pad(np.asarray(png.getchannel("A")), ((0, 2), (0, 2)))
+    height, width = expected.shape
     process = subprocess.Popen(
         [sys.executable, "-I", "-m", "duet.reader", device],
         stdout=subprocess.PIPE,
@@ -82,7 +93,7 @@ def virtual_capture(root):
                     if process.poll() is not None or time.monotonic() >= deadline:
                         raise RuntimeError("Virtual reader unavailable")
                     time.sleep(0.05)
-            source.sendall(struct.pack("ii", 96, 96) + expected.tobytes())
+            source.sendall(struct.pack("ii", width, height) + expected.tobytes())
             data, error = process.communicate(timeout=10)
             if process.returncode:
                 raise RuntimeError(
@@ -95,7 +106,12 @@ def virtual_capture(root):
     decoded = decode_reader(data)
     if not (decoded == expected).all():
         raise RuntimeError("Virtual image mismatch")
-    return {"source": "libfprint virtual image", "width": 96, "height": 96, "pixel_match": True}
+    return {
+        "source": "libfprint virtual image",
+        "width": width,
+        "height": height,
+        "pixel_match": True,
+    }
 
 
 def main():

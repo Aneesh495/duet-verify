@@ -31,7 +31,8 @@ jobs:
           export XDG_DATA_HOME="$RUNNER_TEMP/duet-data"
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/duet-runtime"
           install -d -m 700 "$XDG_DATA_HOME" "$XDG_RUNTIME_DIR"
-          dbus-run-session -- .venv/bin/python tools/linux_probe.py
+          curl -fsSL --max-time 30 --max-filesize 1000000 -o "$RUNNER_TEMP/whorl.png" https://gitlab.freedesktop.org/libfprint/libfprint/-/raw/v1.94.7/examples/prints/whorl.png
+          dbus-run-session -- .venv/bin/python tools/linux_probe.py "$RUNNER_TEMP/whorl.png"
   build:
     if: github.ref_type == 'tag'
     needs: platform
