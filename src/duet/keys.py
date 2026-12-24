@@ -55,7 +55,42 @@ class Keychain:
         require(status in (s.errSecSuccess, s.errSecItemNotFound), "key_delete_failed", str(status))
 
 
+class SecretService:
+    def __init__(self):
+        import secretstorage
+
+        self.connection = secretstorage.dbus_init()
+        self.collection = secretstorage.get_default_collection(self.connection)
+        require(not self.collection.is_locked(), "key_store_locked")
+
+    @staticmethod
+    def attributes(name):
+        return {"application": "org.aneesh495.duet-verify.v1", "account": name}
+
+    def item(self, name):
+        items = list(self.collection.search_items(self.attributes(name)))
+        require(len(items) <= 1, "duplicate_key")
+        return items[0] if items else None
+
+    def put(self, name, key):
+        require(self.item(name) is None, "duplicate_key")
+        self.collection.create_item(
+            "Duet Verify", self.attributes(name), key, content_type="application/octet-stream"
+        )
+
+    def get(self, name):
+        item = self.item(name)
+        return item.get_secret() if item else None
+
+    def delete(self, name):
+        item = self.item(name)
+        if item:
+            item.delete()
+
+
 def platform_keys():
     if sys.platform == "darwin":
         return Keychain()
+    if sys.platform == "linux":
+        return SecretService()
     raise Fault("key_store_unavailable")
