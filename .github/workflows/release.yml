@@ -2,10 +2,38 @@ name: Release preview
 on:
   push:
     tags: ["v*-preview.*"]
+    branches: ["main"]
 permissions:
   contents: read
 jobs:
+  platform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.13.11"
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: "0.12.17"
+          enable-cache: false
+      - name: Install Secret Service and libfprint
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends dbus gnome-keyring libfprint-2-2
+      - run: make bootstrap
+      - name: Test restart and key retirement on a private bus
+        run: |
+          export XDG_DATA_HOME="$RUNNER_TEMP/duet-data"
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/duet-runtime"
+          install -d -m 700 "$XDG_DATA_HOME" "$XDG_RUNTIME_DIR"
+          dbus-run-session -- .venv/bin/python tools/linux_probe.py
   build:
+    if: github.ref_type == 'tag'
+    needs: platform
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
