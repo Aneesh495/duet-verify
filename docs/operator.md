@@ -32,7 +32,7 @@ For a local offline portrait, use the same device label for enrollment and a dif
 
 Offline files remain under operator control. Duet reads PNG, JPEG and PGM images. It applies EXIF orientation and expects a centered subject. Verification displays cosine similarity and abstains on uncalibrated sources. The software never writes a copy of the original input to the vault.
 
-`duet devices` enumerates Qt cameras and Linux libfprint imaging devices. Pass the exact returned ID in `--face-device` or `--print-device` with `--source live`. The desktop offers equivalent selectors. The camera captures a single frame, subject to OS permission. The scanner path requires libfprint 2 and a device advertising image capture. A match-on-device sensor cannot supply images to this adapter. No Apple biometric APIs are wired.
+For macOS camera permissions and inert tests, follow the [camera runbook](camera.md). `duet devices` enumerates Qt cameras and Linux libfprint imaging devices. Pass the exact returned ID in `--face-device` or `--print-device` with `--source live`. The desktop offers equivalent selectors. The camera captures a single frame, subject to OS permission. The scanner path requires libfprint 2 and a device advertising image capture. A match-on-device sensor cannot supply images to this adapter. No Apple biometric APIs are wired.
 
 ## Failure and recovery
 

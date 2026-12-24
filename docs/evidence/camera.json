@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "source": "live",
+  "device": "FaceTime HD Camera",
+  "target": "inert",
+  "platform": "macOS arm64",
+  "revision": "e56f7d646070c8abdc8660576c4c1fe5533a65a7",
+  "width": 1552,
+  "height": 1552,
+  "initial_rejection": "exposure",
+  "settling_ms": 1200,
+  "raw_retention": false,
+  "enrollment_quality": 1.0,
+  "probe_quality": 1.0,
+  "cosine": 0.9964801750255964,
+  "steps": [
+    "enrolled",
+    "audit",
+    "abstain",
+    "erased",
+    "unknown_claim"
+  ],
+  "reason": "uncalibrated_source",
+  "exit_codes": [
+    0,
+    0,
+    3,
+    0,
+    2
+  ]
+}

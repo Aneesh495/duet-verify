@@ -1,0 +1,221 @@
+{
+  "schema": 1,
+  "source": "https://fei.edu.br/~cet/facedatabase.html",
+  "channel": "face",
+  "split_sha256": "374c21ab77270ca0564f571d04f474f1cbc5d08b177f344c4b9e97a89cfc6f07",
+  "subjects": {
+    "train": 96,
+    "calibration": 52,
+    "test": 52
+  },
+  "device_count": null,
+  "device_disjoint": false,
+  "runs": [
+    {
+      "training": {
+        "channel": "face",
+        "seed": 17,
+        "initialization_seed": 17,
+        "initial_sha256": "4cfca0757318901f42a8de9965feb7d4a4fe1360b2009a2a0e7e645185d24d4c",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 0.8882128596305847,
+        "last_loss": 0.002527750562876463,
+        "eligible_subjects": 96,
+        "rejected_subjects": 0,
+        "sha256": "b27453207d9b2137786d3fa746eb614d0699f43175525ba7a9379c27a11159c3"
+      },
+      "calibration": {
+        "slope": 9.696452614719547,
+        "intercept": -3.9181146429063753,
+        "threshold": 0.6296112654977275,
+        "target": 0.01,
+        "genuine": 52,
+        "impostor": 2652,
+        "accepted_impostor": 26
+      },
+      "test": {
+        "far": 0.011689291101055807,
+        "frr": 0.019230769230769273,
+        "tar": 0.9807692307692307,
+        "false_accept": 31,
+        "true_accept": 51,
+        "genuine": 52,
+        "impostor": 2652,
+        "auc": 0.9948587423134935,
+        "eer": 0.019230769230769232,
+        "threshold": 0.6296112654977275,
+        "subjects": 52,
+        "abstained_genuine": 0,
+        "abstained_impostor": 0,
+        "ci95": {
+          "far": [
+            0.005032091750841751,
+            0.02216813453590304
+          ],
+          "frr": [
+            0.0,
+            0.05769230769230771
+          ],
+          "tar": [
+            0.9423076923076923,
+            1.0
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    },
+    {
+      "training": {
+        "channel": "face",
+        "seed": 67,
+        "initialization_seed": 67,
+        "initial_sha256": "b1c1622d642dde885078588970c7206d1e515d9d036f1147c5f4e6db44fde355",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 0.7479225397109985,
+        "last_loss": 0.0027363039553165436,
+        "eligible_subjects": 96,
+        "rejected_subjects": 0,
+        "sha256": "fbd75e93231fd5177ed5cccd60985843c24b07f650234b6f7d5eded64308ef72"
+      },
+      "calibration": {
+        "slope": 8.708933263572094,
+        "intercept": -3.6104765708811315,
+        "threshold": 0.6445518764411275,
+        "target": 0.01,
+        "genuine": 52,
+        "impostor": 2652,
+        "accepted_impostor": 26
+      },
+      "test": {
+        "far": 0.010558069381598794,
+        "frr": 0.019230769230769273,
+        "tar": 0.9807692307692307,
+        "false_accept": 28,
+        "true_accept": 51,
+        "genuine": 52,
+        "impostor": 2652,
+        "auc": 0.9997824573616428,
+        "eer": 0.011312217194570135,
+        "threshold": 0.6445518764411275,
+        "subjects": 52,
+        "abstained_genuine": 0,
+        "abstained_impostor": 0,
+        "ci95": {
+          "far": [
+            0.004221951524237881,
+            0.02008823555698554
+          ],
+          "frr": [
+            0.0,
+            0.05769230769230771
+          ],
+          "tar": [
+            0.9423076923076923,
+            1.0
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    },
+    {
+      "training": {
+        "channel": "face",
+        "seed": 149,
+        "initialization_seed": 149,
+        "initial_sha256": "62b59175a767d2753de1b2d058d5a071c9281a832a14f0330fc2fb75e2582f5f",
+        "optimizer": "AdamW",
+        "batch_pairs": 32,
+        "steps": 360,
+        "first_loss": 0.5851892232894897,
+        "last_loss": 0.0026353122666478157,
+        "eligible_subjects": 96,
+        "rejected_subjects": 0,
+        "sha256": "e245da11261349271b9bd2e6ff336125a23ea05533e46b0de78aff3224c591df"
+      },
+      "calibration": {
+        "slope": 10.533931909252065,
+        "intercept": -4.288527138225446,
+        "threshold": 0.6666822495745997,
+        "target": 0.01,
+        "genuine": 52,
+        "impostor": 2652,
+        "accepted_impostor": 26
+      },
+      "test": {
+        "far": 0.00980392156862745,
+        "frr": 0.019230769230769273,
+        "tar": 0.9807692307692307,
+        "false_accept": 26,
+        "true_accept": 51,
+        "genuine": 52,
+        "impostor": 2652,
+        "auc": 0.9995214061956142,
+        "eer": 0.01583710407239819,
+        "threshold": 0.6666822495745997,
+        "subjects": 52,
+        "abstained_genuine": 0,
+        "abstained_impostor": 0,
+        "ci95": {
+          "far": [
+            0.0034691624063726075,
+            0.019226101645609735
+          ],
+          "frr": [
+            0.0,
+            0.05769230769230771
+          ],
+          "tar": [
+            0.9423076923076923,
+            1.0
+          ]
+        },
+        "bootstrap_draws": 300
+      }
+    }
+  ],
+  "pixel_baseline": {
+    "calibration": {
+      "slope": 10.573838388297425,
+      "intercept": -7.437060747020183,
+      "threshold": 0.7677393676209854,
+      "target": 0.01,
+      "genuine": 52,
+      "impostor": 2652,
+      "accepted_impostor": 26
+    },
+    "test": {
+      "far": 0.013574660633484163,
+      "frr": 0.038461538461538436,
+      "tar": 0.9615384615384616,
+      "false_accept": 36,
+      "true_accept": 50,
+      "genuine": 52,
+      "impostor": 2652,
+      "auc": 0.9938145376493792,
+      "eer": 0.038461538461538464,
+      "threshold": 0.7677393676209854,
+      "subjects": 52,
+      "abstained_genuine": 0,
+      "abstained_impostor": 0,
+      "ci95": {
+        "far": [
+          0.00423728813559322,
+          0.02617053531487647
+        ],
+        "frr": [
+          0.0,
+          0.09615384615384615
+        ],
+        "tar": [
+          0.9038461538461539,
+          1.0
+        ]
+      },
+      "bootstrap_draws": 300
+    }
+  }
+}

@@ -32,9 +32,9 @@ Resample identity indices 300 times using seed 341. Use the same indices on both
 
 ## Limits and evidence
 
-A clean normal probe produced near-ceiling synthetic performance. Occlusion exposed substantial seed variation. In seed 17 the print TAR fell to 22.28%. The suite tests the mechanics of enrollment and comparison. It has no evidence of biometric accuracy, demographic fairness, pressure sensing, liveness or presentation-attack detection.
+A clean normal probe produced near-ceiling synthetic performance. Occlusion exposed substantial seed variation. In seed 17 the print TAR fell to 22.28%. The synthetic suite tests the mechanics of enrollment and comparison. The [FEI study](fei.md) covers only controlled, aligned portrait pairs. Demographic fairness, pressure sensing, liveness and presentation-attack detection remain unmeasured.
 
-The operator evidence includes the CLI trace, an independent read of a temporary encrypted record, its post-erasure row count, the installed source hashes and experiment digest. Replay uses an independent functional CNN pass, score arithmetic and rank-based ROC checks. It shares generation and normalization code with the producer. Only synthetic evidence is distributed. The SHA-256 manifest provides byte identity. The published tag and workflow link identify the build source.
+The operator evidence includes the CLI trace, an independent read of a temporary encrypted record, its post-erasure row count, the installed source hashes and experiment digest. Replay uses an independent functional CNN pass, score arithmetic and rank-based ROC checks. It shares generation and normalization code with the producer. The operator trace is synthetic. The separate research reports contain aggregate measurements only. The SHA-256 manifest provides byte identity. The published tag and workflow link identify the build source.
 
 The operator path limits the vault to 256 profiles and SQLite to 4,096 pages. The camera wait is 10 seconds and the scanner subprocess has a 15-second timeout. Study inputs are capped at 1 GB and 2,048 participants. The experiment holds normalized frames in memory. Pair matrices scale quadratically. For a larger approved corpus, use a separately reviewed sampling plan. Recheck disk capacity before installing Qt and PyTorch.
 
